@@ -259,6 +259,7 @@ table.mail-list {
     margin: 0;
     font-size: var(--font-size-fluid-1);
     font-weight: var(--font-weight-5);
+    max-inline-size: 100%;
 }
 
 .mail-envelope {

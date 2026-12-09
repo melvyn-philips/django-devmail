@@ -1,6 +1,6 @@
 [project]
 name = "django-devmail"
-version = "0.2.2"
+version = "0.2.3"
 description = "Django local mailer and webmail browser"
 readme = "README.md"
 authors = [
