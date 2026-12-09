@@ -1,0 +1,33 @@
+{% extends "devmail/base.html" %}
+{% load i18n %}
+{% block title %}{{ message.summary.subject|default:_("(no subject)") }} | {{ block.super }}{% endblock %}
+{% block content %}
+  <article id="mail-message" class="mail-card">
+    <form class="mail-toolbar" method="post" action="{% url 'devmail:message-action' mailbox=mailbox %}">
+      {% csrf_token %}
+      <input type="hidden" name="keys" value="{{ message.summary.key }}">
+      <a href="{% url 'devmail:mailbox' mailbox=mailbox %}">← {% blocktranslate %}Back to {{ mailbox }}{% endblocktranslate %}</a>
+      <button type="submit" name="action" value="{{ actions.MARK_UNREAD.value }}">{{ actions.MARK_UNREAD.label }}</button>
+      <button type="submit" name="action" value="{{ actions.DELETE.value }}" class="mail-danger">{{ actions.DELETE.label }}</button>
+    </form>
+    <header class="mail-message-header">
+      <h1 class="mail-subject">{{ message.summary.subject|default:_("(no subject)") }}</h1>
+      <div class="mail-envelope">
+        <div class="mail-avatar" aria-hidden="true">{{ message.summary.sender_name|first|upper }}</div>
+        <div>
+          <div class="mail-sender">{{ message.summary.sender_name }}{% if message.summary.sender_address != message.summary.sender_name %} <span class="mail-address">&lt;{{ message.summary.sender_address }}&gt;</span>{% endif %}</div>
+          <div class="mail-address">{% translate "to" %} {{ message.summary.to }}</div>
+          {% if message.cc %}<div class="mail-address">{% translate "cc" %} {{ message.cc }}</div>{% endif %}
+        </div>
+        <time class="mail-date" datetime="{{ message.summary.date|date:'c' }}">{{ message.summary.date|date:"DATETIME_FORMAT" }}</time>
+      </div>
+    </header>
+    {% if html is not None %}
+      <iframe class="mail-content" title="{% translate 'Message content' %}" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="{{ html|force_escape }}"></iframe>
+    {% elif message.text is not None %}
+      <pre class="mail-text">{{ message.text|urlize }}</pre>
+    {% else %}
+      <p class="mail-empty">{% translate "This message has no readable body." %}</p>
+    {% endif %}
+  </article>
+{% endblock %}

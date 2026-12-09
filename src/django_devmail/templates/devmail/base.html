@@ -1,0 +1,55 @@
+{% load static i18n %}{% get_current_language as language_code %}
+<!doctype html>
+<html lang="{{ language_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{% block title %}{% translate "Devmail" %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/open-props.min.css' %}">
+    <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/buttons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'devmail/css/devmail.css' %}">
+    <link rel="stylesheet" href="{% static 'devmail/vendor/oat/table.css' %}">
+    <link rel="stylesheet" href="{% static 'devmail/vendor/oat/form.css' %}">
+    <script src="{% static 'devmail/vendor/alpine/alpine.min.js' %}" defer></script>
+  </head>
+  <body>
+    <div class="mail-shell">
+      <aside id="mail-sidebar" class="mail-sidebar" aria-label="{% translate 'Mailboxes' %}">
+        <a class="mail-brand" href="{% url 'devmail:overview' %}">{% translate "Devmail" %}</a>
+        <div class="mail-source">
+          <span class="mail-source-label">{% translate "Path" %}</span>
+          <code class="mail-source-path">{{ path }}</code>
+          {% if layout == "flat" %}
+            {% translate "Flat" as layout_label %}
+          {% else %}
+            {% translate "Per user" as layout_label %}
+          {% endif %}
+          <span class="mail-source-layout" title="{{ layout_label }}" role="img" aria-label="{{ layout_label }}">
+            <svg width="16" height="16" aria-hidden="true" focusable="false">
+              <use
+                href="{% static 'devmail/vendor/feather/feather-sprite.svg' %}#{% if layout == 'flat' %}globe{% else %}users{% endif %}"></use>
+            </svg>
+          </span>
+        </div>
+        <nav>
+          <ul class="mail-folders">
+            {% for box in mailboxes %}
+              <li>
+                <a href="{% url 'devmail:mailbox' mailbox=box.name %}"{% if box.name == mailbox %} class="active"
+                   aria-current="page"{% endif %}>
+                  <span class="mail-folder-name">{{ box.name }}</span>
+                  {% if box.unread_count %}
+                    <span class="mail-count" title="{% translate 'Unread' %}">{{ box.unread_count }}</span>{% endif %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </aside>
+      <main id="mail-main" class="mail-main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

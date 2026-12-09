@@ -1,0 +1,57 @@
+{% extends "devmail/base.html" %}
+{% load i18n %}
+{% block title %}{{ mailbox }} | {{ block.super }}{% endblock %}
+{% block content %}
+  {% translate "selected" as selected_label %}
+  {% translate "Delete the selected messages?" as delete_prompt %}
+  <form id="mailbox-messages" class="mail-card" method="post" action="{% url 'devmail:message-action' mailbox=mailbox %}"
+        x-data="{ selected: [] }">
+    {% csrf_token %}
+    <input type="hidden" name="page" value="{{ page_obj.number }}">
+    <header class="mail-toolbar">
+      <h1 class="mail-toolbar-title">{{ mailbox }}</h1>
+      <span class="mail-selection" x-show="selected.length" x-cloak x-text="selected.length + ' {{ selected_label|escapejs }}'"></span>
+      <button type="submit" name="action" value="{{ actions.MARK_READ.value }}" :disabled="!selected.length">{{ actions.MARK_READ.label }}</button>
+      <button type="submit" name="action" value="{{ actions.MARK_UNREAD.value }}" :disabled="!selected.length">{{ actions.MARK_UNREAD.label }}</button>
+      <button type="submit" name="action" value="{{ actions.DELETE.value }}" class="mail-danger" :disabled="!selected.length"
+              @click="confirm('{{ delete_prompt|escapejs }}') || $event.preventDefault()">{{ actions.DELETE.label }}</button>
+    </header>
+    {% if page_obj.object_list %}
+      <div class="table">
+        <table class="mail-list">
+          <thead>
+            <tr>
+              <th class="mail-select">
+                <input type="checkbox" aria-label="{% translate 'Select all on this page' %}"
+                       :checked="selected.length && selected.length === $root.querySelectorAll('[name=keys]').length"
+                       @change="selected = $event.target.checked ? [...$root.querySelectorAll('[name=keys]')].map(input => input.value) : []">
+              </th>
+              <th>{% translate "From" %}</th>
+              <th>{% translate "Subject" %}</th>
+              <th class="mail-date">{% translate "Date" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for summary in page_obj %}
+              <tr class="{% if summary.unread %}is-unread{% endif %}">
+                <td class="mail-select"><input type="checkbox" name="keys" value="{{ summary.key }}" x-model="selected" aria-label="{% translate 'Select message' %}"></td>
+                <td>{{ summary.sender_name }}</td>
+                <td><a href="{% url 'devmail:message' mailbox=mailbox key=summary.key %}">{{ summary.subject|default:_("(no subject)") }}</a></td>
+                <td class="mail-date"><time datetime="{{ summary.date|date:'c' }}">{{ summary.date|date:"SHORT_DATETIME_FORMAT" }}</time></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if page_obj.has_other_pages %}
+        <nav class="mail-pagination" aria-label="{% translate 'Pages' %}">
+          {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">{% translate "Newer" %}</a>{% endif %}
+          <span>{% blocktranslate with number=page_obj.number count=page_obj.paginator.num_pages %}Page {{ number }} of {{ count }}{% endblocktranslate %}</span>
+          {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">{% translate "Older" %}</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p class="mail-empty">{% translate "This mailbox is empty." %}</p>
+    {% endif %}
+  </form>
+{% endblock %}

@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from django-devmail!"
+"""Browse local Maildir folders in a webmail-like interface during development."""

@@ -1,0 +1,8 @@
+{% extends "devmail/base.html" %}
+{% load i18n %}
+{% block content %}
+  <section class="mail-card mail-empty">
+    <h1>{% translate "No mail yet" %}</h1>
+    <p>{% blocktranslate %}Nothing has been delivered to <code>{{ path }}</code>.{% endblocktranslate %}</p>
+  </section>
+{% endblock %}
