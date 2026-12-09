@@ -15,7 +15,7 @@ instance namespace.
 
 from django.urls import path
 
-from devmail import views
+from . import views
 
 app_name = "devmail"
 

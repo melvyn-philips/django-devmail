@@ -17,12 +17,12 @@ from django.views.generic import TemplateView
 from django.views.generic import View
 from django.views.generic.base import ContextMixin
 
-from devmail.forms import MessageAction
-from devmail.forms import MessageActionForm
-from devmail.store import MailboxNotFound
-from devmail.store import MaildirLayout
-from devmail.store import MailStore
-from devmail.store import MessageNotFound
+from .forms import MessageAction
+from .forms import MessageActionForm
+from .store import MailboxNotFound
+from .store import MaildirLayout
+from .store import MailStore
+from .store import MessageNotFound
 
 MESSAGES_PER_PAGE = 50
 _HEAD_START_TAG = re.compile(r"<head\b[^>]*>", re.IGNORECASE)

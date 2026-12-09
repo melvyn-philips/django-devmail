@@ -8,6 +8,8 @@ name after the info separator carries flags such as ``S`` (seen).
 :mod:`mailbox` is not used because its flag API leaves messages in ``new/``
 and moving them to ``cur/`` would rewrite the message content.
 """
+from __future__ import annotations
+
 
 import email.policy
 import os
