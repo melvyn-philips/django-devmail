@@ -1,7 +1,7 @@
-"""Pytest configuration for :mod:`django_devmail`, independent of the Lidia project.
+"""Pytest configuration for :mod:`django_devmail`.
 
 The app is evaluated as a reusable package, so its tests configure a minimal
-Django project here instead of loading :mod:`lidia.conf.settings`.
+Django project here.
 """
 
 from django.conf import settings
