@@ -19,6 +19,7 @@ build-backend = "uv_build"
 dev = [
     "factory-boy>=3.3.3,<4.0.0",
     "faker>=40.69.0,<41.0.0",
+    "faker-music>=0.4,<0.5",
     "pillow>=13.0.0,<14.0.0",
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",

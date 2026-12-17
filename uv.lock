@@ -46,6 +46,7 @@ dependencies = [
 dev = [
     { name = "factory-boy" },
     { name = "faker" },
+    { name = "faker-music" },
     { name = "pillow" },
     { name = "pytest" },
     { name = "pytest-django" },
@@ -58,6 +59,7 @@ requires-dist = [{ name = "django", specifier = ">=6.1.4" }]
 dev = [
     { name = "factory-boy", specifier = ">=3.3.3,<4.0.0" },
     { name = "faker", specifier = ">=40.69.0,<41.0.0" },
+    { name = "faker-music", specifier = ">=0.4,<0.5" },
     { name = "pillow", specifier = ">=13.0.0,<14.0.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-django", specifier = ">=4.14.0" },
@@ -85,6 +87,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/72/22/c373b8a022703829f3aafe5dbc800b47d465b35626dcddea7a61004b1480/faker-40.69.0.tar.gz", hash = "sha256:1ccba55ab7fcdd47cff18d9e6454130e700b3785c2d4723d66c8180e4883665e", size = 2043132, upload-time = "2026-12-02T18:34:45.463Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9a/62/ba061ce0b3bf5e107d636591b3d03fb4b3511f5595ab863ff0b831e1a70f/faker-40.69.0-py3-none-any.whl", hash = "sha256:3e6b21ef41b436474114ea2a6bd31ed835c23a68e80ba69ca4ef341c9578401c", size = 2075094, upload-time = "2026-12-02T18:34:43.601Z" },
+]
+
+[[package]]
+name = "faker-music"
+version = "0.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/ba/601f53ce5bfa6cd9e3efbb67a697d23658a30de43b9183acd2c626c155e6/faker_music-0.4.tar.gz", hash = "sha256:119293298f29c77994675e3f5dfeb7d065ef24aeb84810eb0bd2846b38fb59e7", size = 15268, upload-time = "2021-05-25T11:05:30.895Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1c/35/6a6a2717a0a6e5ef04b27b11f09a70b3cfbd12cc656495f1261bee429dcc/faker_music-0.4-py2.py3-none-any.whl", hash = "sha256:7ad13d9a085cccc87d2b1f0510ff8a95c2176b41122ae289d38c321dbc29d8f2", size = 14930, upload-time = "2021-05-25T11:05:08.527Z" },
 ]
 
 [[package]]

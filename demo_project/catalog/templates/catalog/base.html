@@ -1,0 +1,43 @@
+{% load static i18n %}{% get_current_language as language_code %}
+<!doctype html>
+<html lang="{{ language_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% translate "Acme Ltd" %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/open-props.min.css' %}">
+    <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/normalize.min.css' %}">
+    <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/buttons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'catalog/css/catalog.css' %}">
+  </head>
+  <body class="acme-page">
+    <header class="acme-header">
+      <div class="acme-container acme-header-inner">
+        <a class="acme-brand" href="{% url 'catalog:home' %}">
+          <span class="acme-brand-mark" aria-hidden="true">A</span>
+          <span class="acme-brand-name">Acme Ltd</span>
+        </a>
+        <nav class="acme-nav" aria-label="{% translate 'Primary' %}">
+          <a href="{% url 'catalog:home' %}" class="acme-nav-link">{% translate "Catalog" %}</a>
+          {% for category in top_categories %}
+            <a href="#" class="acme-nav-link">{{ category.name }}</a>
+          {% endfor %}
+          <a href="{% url 'devmail:overview' %}" class="acme-nav-link">{% translate "Devmail" %}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="acme-main">
+      <div class="acme-container">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="acme-footer">
+      <div class="acme-container acme-footer-inner">
+        <span>&copy; {% now "Y" %} Acme Ltd. {% translate "All rights reserved." %}</span>
+        <span class="acme-footer-note">{% translate "Enterprise & Industrial Supply" %}</span>
+      </div>
+    </footer>
+  </body>
+</html>

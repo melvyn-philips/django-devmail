@@ -1,0 +1,60 @@
+{% extends "catalog/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% translate "Catalog" %} &mdash; Acme Ltd{% endblock %}
+
+{% block content %}
+  <section class="catalog-hero">
+    <h1 class="catalog-title">{% translate "Product Catalog" %}</h1>
+    <p class="catalog-subtitle">{% translate "Curated supplies and equipment from Acme Ltd." %}</p>
+  </section>
+
+  {% if products %}
+    <section class="product-grid" aria-label="{% translate 'Products' %}">
+      {% for product in products %}
+        <article class="product-card">
+          <div class="product-card-media">
+            {% if product.picture %}
+              <img
+                src="{{ product.picture.url }}"
+                alt="{{ product.name }}"
+                {% if product.picture_width %}width="{{ product.picture_width }}"{% endif %}
+                {% if product.picture_height %}height="{{ product.picture_height }}"{% endif %}
+                loading="lazy"
+              >
+            {% else %}
+              <img
+                src="{% static 'catalog/img/no-image.png' %}"
+                alt="{% translate 'No image available' %}"
+                width="512"
+                height="512"
+                loading="lazy"
+              >
+            {% endif %}
+          </div>
+
+          <div class="product-card-body">
+            <span class="product-card-category">{{ product.category.name }}</span>
+            <h2 class="product-card-title">{{ product.name }}</h2>
+            <p class="product-card-description">
+              {% if product.description %}
+                {{ product.description|truncatewords:24 }}
+              {% else %}
+                {% translate "No description provided." %}
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="product-card-actions">
+            <span class="product-card-price">${{ product.price }}</span>
+            <button type="button" class="acme-buy-btn">{% translate "Buy" %}</button>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <div class="catalog-empty">
+      <p>{% translate "No products are currently available." %}</p>
+    </div>
+  {% endif %}
+{% endblock %}
