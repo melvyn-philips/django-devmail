@@ -30,24 +30,44 @@
 
 .acme-brand {
   display: inline-flex;
-  align-items: center;
-  gap: var(--size-2);
+  flex-direction: column;
+  align-items: flex-start;
   color: var(--gray-0);
   text-decoration: none;
   font-weight: var(--font-weight-7);
   font-size: var(--font-size-3);
+  line-height: 1;
+}
+
+.acme-brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
   letter-spacing: var(--font-letterspacing-1);
+  border-block-end: 1px solid;
 }
 
 .acme-brand-mark {
   display: inline-grid;
-  place-items: center;
-  width: var(--size-7);
-  height: var(--size-7);
-  border-radius: var(--radius-2);
-  background-color: var(--indigo-6);
+  place-items: flex-end;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background-color: var(--blue-6);
   color: var(--gray-0);
-  font-size: var(--font-size-2);
+  font-size: 1em;
+  letter-spacing: 0;
+}
+
+.acme-brand-word {
+    padding-block-start: 1.75ex;
+    border-block-end: 1px solid;
+}
+.acme-brand-tagline {
+  margin-top: 0.35em;
+  font-size: 0.72em;
+  font-weight: var(--font-weight-5);
+  letter-spacing: var(--font-letterspacing-0);
 }
 
 .acme-nav {

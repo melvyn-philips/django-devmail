@@ -1,12 +1,12 @@
 {% extends "catalog/base.html" %}
 {% load static i18n %}
 
-{% block title %}{% translate "Catalog" %} &mdash; Acme Ltd{% endblock %}
+{% block title %}{% translate "Catalog" %} &mdash; Acme Music Store{% endblock %}
 
 {% block content %}
   <section class="catalog-hero">
     <h1 class="catalog-title">{% translate "Product Catalog" %}</h1>
-    <p class="catalog-subtitle">{% translate "Curated supplies and equipment from Acme Ltd." %}</p>
+    <p class="catalog-subtitle">{% translate "Instruments, equipment, and accessories from Acme Music Store." %}</p>
   </section>
 
   {% if products %}

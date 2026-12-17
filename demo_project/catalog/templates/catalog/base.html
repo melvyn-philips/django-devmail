@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{% translate "Acme Ltd" %}{% endblock %}</title>
+    <title>{% block title %}{% translate "Acme Music Store" %}{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/open-props.min.css' %}">
     <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/normalize.min.css' %}">
     <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/buttons.min.css' %}">
@@ -14,8 +14,11 @@
     <header class="acme-header">
       <div class="acme-container acme-header-inner">
         <a class="acme-brand" href="{% url 'catalog:home' %}">
-          <span class="acme-brand-mark" aria-hidden="true">A</span>
-          <span class="acme-brand-name">Acme Ltd</span>
+          <span class="acme-brand-wordmark" aria-label="{% translate 'Acme Music Store' %}">
+            <span class="acme-brand-mark" aria-hidden="true">A</span>
+            <span class="acme-brand-word" aria-hidden="true">cme</span>
+          </span>
+          <span class="acme-brand-tagline">{% translate "Music for Life" %}</span>
         </a>
         <nav class="acme-nav" aria-label="{% translate 'Primary' %}">
           <a href="{% url 'catalog:home' %}" class="acme-nav-link">{% translate "Catalog" %}</a>
@@ -35,8 +38,8 @@
 
     <footer class="acme-footer">
       <div class="acme-container acme-footer-inner">
-        <span>&copy; {% now "Y" %} Acme Ltd. {% translate "All rights reserved." %}</span>
-        <span class="acme-footer-note">{% translate "Enterprise & Industrial Supply" %}</span>
+        <span>&copy; {% now "Y" %} Acme Music Store. {% translate "All rights reserved." %}</span>
+        <span class="acme-footer-note">{% translate "Instruments, sound & inspiration" %}</span>
       </div>
     </footer>
   </body>
