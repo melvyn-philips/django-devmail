@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Development databases
+*.sqlite3
+
+# Application state
+var/
