@@ -27,22 +27,40 @@ uv sync --group dev
 
 ## Configure Django
 
-Add the app and backend to your settings. Set the mail root to a writable
-directory; the backend creates it when needed.
+Add the app to `INSTALLED_APPS` and configure the email backend in your
+settings. Set the mail root to a writable directory; the backend creates it
+when needed.
 
 ```python
 INSTALLED_APPS = [
     # ...
     "django_devmail.apps.DjangoDevmailConfig",
 ]
+```
 
+### Django 6.1 and newer (`MAILERS`)
+
+```python
+MAILERS = {
+    "default": {
+        "BACKEND": "django_devmail.mail.MaildirEmailBackend",
+        "OPTIONS": {
+            "file_path": BASE_DIR / "var" / "mail",
+        },
+    },
+}
+```
+
+### Django 6.0 and earlier (`EMAIL_BACKEND`)
+
+```python
 EMAIL_BACKEND = "django_devmail.mail.MaildirEmailBackend"
 EMAIL_FILE_PATH = BASE_DIR / "var" / "mail"
 ```
 
 Mount the mail browser in the project's URL configuration. The `path` argument
-is relative to `root` and should refer to the same directory as
-`EMAIL_FILE_PATH`:
+is relative to `root` and should refer to the same directory as `file_path`
+(or `EMAIL_FILE_PATH`):
 
 ```python
 from django.urls import include, path

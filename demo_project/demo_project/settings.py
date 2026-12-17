@@ -31,12 +31,12 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_devmail.apps.DjangoDevmailConfig',
 ]
 
 MIDDLEWARE = [
@@ -122,6 +122,9 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django_devmail.mail.MaildirEmailBackend',
+        'OPTIONS': {
+            'file_path': BASE_DIR / 'var' / 'mail',
+        },
     },
 }

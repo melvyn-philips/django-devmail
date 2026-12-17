@@ -14,9 +14,19 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path
+from django.conf import settings
+from django.urls import include, path
+
+from django_devmail.store import MaildirLayout
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(
+        'dev/mail/',
+        include('django_devmail.urls'),
+        {
+            'root': settings.BASE_DIR,
+            'path': 'var/mail',
+            'layout': MaildirLayout.PER_USER,
+        },
+    ),
 ]
