@@ -22,10 +22,13 @@ from email.headerregistry import DateHeader
 from email.message import EmailMessage
 from email.parser import BytesHeaderParser
 from email.parser import BytesParser
+from email.utils import getaddresses
 from email.utils import parseaddr
 from enum import StrEnum
 from pathlib import Path
 from typing import cast
+
+from django.utils.text import slugify
 
 #: Separator between unique name and info; ``:`` is not valid on Windows.
 INFO_SEPARATOR = "!" if os.name == "nt" else ":"
@@ -54,6 +57,9 @@ class MessageNotFound(LookupError):
 @dataclass(frozen=True)
 class MailboxSummary:
     name: str
+    #: The recipient address the mailbox was delivered for, or ``name`` when no
+    #: message reveals it (the directory name is a lossy slug of the address).
+    address: str
     unread_count: int
     total_count: int
 
@@ -148,6 +154,7 @@ class MailStore:
             summaries.append(
                 MailboxSummary(
                     name=name,
+                    address=self._address(name, entries),
                     unread_count=sum(entry.unread for entry in entries),
                     total_count=len(entries),
                 )
@@ -212,6 +219,19 @@ class MailStore:
             if name == mailbox:
                 return maildir
         raise MailboxNotFound(mailbox)
+
+    def _address(self, name: str, entries: list[_Entry]) -> str:
+        """Recover the recipient address whose slug is the per-user mailbox name."""
+        if self.layout is MaildirLayout.PER_USER:
+            for entry in entries:
+                headers = self._read_headers(entry.path)
+                recipients = getaddresses(
+                    [str(headers.get("To", "")), str(headers.get("Cc", ""))]
+                )
+                for _display_name, address in recipients:
+                    if address and slugify(address) == name:
+                        return address
+        return name
 
     @staticmethod
     def _selected(maildir: _Maildir, keys: Collection[str]) -> list[_Entry]:

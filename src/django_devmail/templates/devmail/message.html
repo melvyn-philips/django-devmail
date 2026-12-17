@@ -6,7 +6,7 @@
     <form class="mail-toolbar" method="post" action="{% url 'devmail:message-action' mailbox=mailbox %}">
       {% csrf_token %}
       <input type="hidden" name="keys" value="{{ message.summary.key }}">
-      <a href="{% url 'devmail:mailbox' mailbox=mailbox %}">← {% blocktranslate %}Back to {{ mailbox }}{% endblocktranslate %}</a>
+      <a href="{% url 'devmail:mailbox' mailbox=mailbox %}">← {% blocktranslate with address=mailbox_address %}Back to {{ address }}{% endblocktranslate %}</a>
       <button type="submit" name="action" value="{{ actions.MARK_UNREAD.value }}">{{ actions.MARK_UNREAD.label }}</button>
       <button type="submit" name="action" value="{{ actions.DELETE.value }}" class="mail-danger">{{ actions.DELETE.label }}</button>
     </form>

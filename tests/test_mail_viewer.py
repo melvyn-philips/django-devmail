@@ -144,6 +144,26 @@ def test_mailbox_lists_newest_first(client: Client, per_user_root: Path) -> None
     assert subjects == ["Newer", "Older"]
 
 
+def test_mailboxes_are_labelled_with_recipient_address(
+    client: Client, per_user_root: Path
+) -> None:
+    deliver(
+        per_user_root / "gracehopperexampletest",
+        subject="Hi",
+        date=datetime(2026, 12, 8, tzinfo=UTC),
+        text="Hi",
+    )
+
+    response = client.get("/per-user/gracehopperexampletest/")
+
+    assert response.context["mailbox_address"] == "grace.hopper@example.test"
+    assert ">grace.hopper@ex…</span>" in response.text
+    assert (
+        '<h1 class="mail-toolbar-title">grace.hopper@example.test</h1>'
+        in response.text
+    )
+
+
 def test_opening_html_message_renders_it_with_clickable_links_and_marks_read(
     client: Client, per_user_root: Path
 ) -> None:

@@ -38,7 +38,7 @@
               <li>
                 <a href="{% url 'devmail:mailbox' mailbox=box.name %}"{% if box.name == mailbox %} class="active"
                    aria-current="page"{% endif %}>
-                  <span class="mail-folder-name">{{ box.name }}</span>
+                  <span class="mail-folder-name" title="{{ box.address }}">{% if box.address|length > 15 %}{{ box.address|slice:":15" }}…{% else %}{{ box.address }}{% endif %}</span>
                   {% if box.unread_count %}
                     <span class="mail-count" title="{% translate 'Unread' %}">{{ box.unread_count }}</span>{% endif %}
                 </a>

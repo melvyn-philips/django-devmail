@@ -47,11 +47,20 @@ class MailStoreMixin(ContextMixin, View):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        mailboxes = self.store.mailboxes()
         context.update(
             {
                 "path": self.mail_path.as_posix(),
                 "layout": self.store.layout,
-                "mailboxes": self.store.mailboxes(),
+                "mailboxes": mailboxes,
+                "mailbox_address": next(
+                    (
+                        box.address
+                        for box in mailboxes
+                        if box.name == self.kwargs.get("mailbox")
+                    ),
+                    "",
+                ),
             }
         )
         return context

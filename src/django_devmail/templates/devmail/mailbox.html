@@ -1,6 +1,6 @@
 {% extends "devmail/base.html" %}
 {% load i18n %}
-{% block title %}{{ mailbox }} | {{ block.super }}{% endblock %}
+{% block title %}{{ mailbox_address }} | {{ block.super }}{% endblock %}
 {% block content %}
   {% translate "selected" as selected_label %}
   {% translate "Delete the selected messages?" as delete_prompt %}
@@ -9,7 +9,7 @@
     {% csrf_token %}
     <input type="hidden" name="page" value="{{ page_obj.number }}">
     <header class="mail-toolbar">
-      <h1 class="mail-toolbar-title">{{ mailbox }}</h1>
+      <h1 class="mail-toolbar-title">{{ mailbox_address }}</h1>
       <span class="mail-selection" x-show="selected.length" x-cloak x-text="selected.length + ' {{ selected_label|escapejs }}'"></span>
       <button type="submit" name="action" value="{{ actions.MARK_READ.value }}" :disabled="!selected.length">{{ actions.MARK_READ.label }}</button>
       <button type="submit" name="action" value="{{ actions.MARK_UNREAD.value }}" :disabled="!selected.length">{{ actions.MARK_UNREAD.label }}</button>
