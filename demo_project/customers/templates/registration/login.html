@@ -1,0 +1,38 @@
+{% extends "catalog/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log in" %} &mdash; Acme Music Store{% endblock %}
+
+{% block content %}
+  <section id="login-card">
+    <h1 class="catalog-title">{% translate "Log in" %}</h1>
+    <form method="post" action="{% url 'customers:login' %}" class="login-form">
+      {% csrf_token %}
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+      {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+      <div class="form-field">
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="form-errors">{{ form.username.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="form-field">
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+          <div class="form-errors">{{ form.password.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="acme-buy-btn">{% translate "Log in" %}</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

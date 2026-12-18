@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/normalize.min.css' %}">
     <link rel="stylesheet" href="{% static 'devmail/vendor/open-props/buttons.min.css' %}">
     <link rel="stylesheet" href="{% static 'catalog/css/catalog.css' %}">
+    <link rel="stylesheet" href="{% static 'customers/css/customers.css' %}">
+    <script src="{% static 'devmail/vendor/alpine/alpine.min.js' %}" defer></script>
   </head>
   <body class="acme-page">
     <header class="acme-header">
@@ -26,6 +28,7 @@
             <a href="#" class="acme-nav-link">{{ category.name }}</a>
           {% endfor %}
           <a href="{% url 'devmail:overview' %}" class="acme-nav-link">{% translate "Devmail" %}</a>
+          {% include "customers/fragments/account_menu.html" %}
         </nav>
       </div>
     </header>

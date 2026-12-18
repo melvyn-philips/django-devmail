@@ -1,0 +1,69 @@
+{% load i18n customer_tags %}
+{% if user.is_authenticated %}
+  <form id="logout-form" method="post" action="{% url 'customers:logout' %}">
+    {% csrf_token %}
+    <button
+      id="account-menu-btn"
+      type="submit"
+      title="{% translate 'Log out' %}"
+      aria-label="{% translate 'Log out' %}"
+    >{{ user|user_initials }}</button>
+  </form>
+{% else %}
+  <div x-data>
+    <a
+      href="{% url 'customers:login' %}"
+      class="acme-nav-link"
+      @click.prevent="$refs.loginModal.showModal()"
+    >{% translate "Log in" %}</a>
+
+    <dialog
+      id="login-modal"
+      x-ref="loginModal"
+      aria-labelledby="login-modal-title"
+      @click="if ($event.target === $el) $el.close()"
+    >
+      <div id="login-modal-header">
+        <h2 id="login-modal-title">{% translate "Log in" %}</h2>
+        <button
+          id="login-modal-close"
+          type="button"
+          aria-label="{% translate 'Close' %}"
+          @click="$refs.loginModal.close()"
+        >&times;</button>
+      </div>
+      <form method="post" action="{% url 'customers:login' %}" class="login-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="form-field">
+          <label for="modal-username">{% translate "Username" %}</label>
+          <input
+            id="modal-username"
+            type="text"
+            name="username"
+            required
+            autocomplete="username"
+          >
+        </div>
+        <div class="form-field">
+          <label for="modal-password">{% translate "Password" %}</label>
+          <input
+            id="modal-password"
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          >
+        </div>
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            @click="$refs.loginModal.close()"
+          >{% translate "Cancel" %}</button>
+          <button type="submit" class="acme-buy-btn">{% translate "Log in" %}</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+{% endif %}

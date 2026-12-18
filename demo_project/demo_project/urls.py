@@ -22,6 +22,7 @@ from django_devmail.store import MaildirLayout
 
 urlpatterns = [
     path('', include('catalog.urls')),
+    path('accounts/', include('customers.urls')),
     path(
         'dev/mail/',
         include('django_devmail.urls'),
