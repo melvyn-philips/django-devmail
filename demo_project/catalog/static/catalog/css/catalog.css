@@ -18,14 +18,26 @@
   background-color: var(--indigo-12);
   color: var(--gray-0);
   border-bottom: var(--border-size-2) solid var(--indigo-8);
-  padding-block: var(--size-3);
+  padding-block-start: var(--size-3);
 }
 
-.acme-header-inner {
+#acme-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--size-4);
+}
+
+#category-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-evenly;
+  inline-size: 100%;
+  background-color: var(--indigo-10);
+  margin-block-start: var(--size-3);
+  padding-block: var(--size-1);
+  border-top-left-radius: var(--radius-3);
+  border-top-right-radius: var(--radius-3);
 }
 
 .acme-brand {
@@ -185,7 +197,7 @@
 
 .product-card-actions {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--size-3);
   padding: var(--size-3) var(--size-4);
@@ -193,26 +205,57 @@
   border-top: var(--border-size-1) solid var(--gray-2);
 }
 
+.price-stock-group {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: flex-end;
+}
 .product-card-price {
-  font-size: var(--font-size-3);
+  font-size: var(--font-size-1);
   font-weight: var(--font-weight-7);
   color: var(--indigo-12);
 }
 
-.acme-buy-btn {
-  --_bg: var(--indigo-7);
-  --_border: var(--indigo-7);
-  --_ink: var(--gray-0);
+.product-card-stock {
+  font-size: var(--font-size-0);
+  font-weight: var(--font-weight-6);
+  background-color: var(--indigo-2);
+  border-radius: 50%;
+  padding: var(--size-1);
+  margin-block-end: var(--size-2);
+  margin-inline-end: var(--size-2);
+  color: var(--indigo-10);
+}
+
+.btn {
   padding-inline: var(--size-4);
   padding-block: var(--size-2);
   font-weight: var(--font-weight-6);
   border-radius: var(--radius-2);
+  &.buy {
+    --_bg: var(--indigo-7);
+    --_border: var(--indigo-7);
+    --_text: var(--gray-0);
+  }
+  &.buy:hover {
+    --_bg: var(--indigo-8);
+    --_border: var(--indigo-9);
+    --_highlight: var(--indigo-1);
+    --_highlight-size: var(--size-1);
+  }
+  &.notify {
+    --_bg: var(--gray-3);
+    --_border: var(--gray-4);
+    --_text: var(--gray-6);
+  }
+  &.notify:hover {
+    --_bg: var(--gray-4);
+    --_border: var(--gray-5);
+    --_highlight: var(--gray-5);
+    --_highlight-size: var(--size-1);
+  }
 }
 
-.acme-buy-btn:hover {
-  --_bg: var(--indigo-8);
-  --_border: var(--indigo-8);
-}
 
 .catalog-pagination {
   display: flex;

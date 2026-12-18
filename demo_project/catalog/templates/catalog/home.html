@@ -44,11 +44,20 @@
               {% endif %}
             </p>
           </div>
-
-          <div class="product-card-actions">
-            <span class="product-card-price">${{ product.price }}</span>
-            <button type="button" class="acme-buy-btn">{% translate "Buy" %}</button>
-          </div>
+          {% if product.stock < dont_sell_below %}
+            <div class="product-card-actions">
+              <span class="product-card-price" title="{% translate "Out of Stock" %}">&euro;&nbsp;{{ product.price }}</span>
+              <button type="button" class="btn notify" title="{% translate "Out of Stock" %}">{% translate "Notify me" %}</button>
+            </div>
+          {%else %}
+            <div class="product-card-actions">
+              <span class="price-stock-group">
+                <span class="product-card-stock" title="{{ product.stock }} {% translate 'on stock' %}">{{ product.stock }}</span>
+                <span class="product-card-price">&euro;&nbsp;{{ product.price }}</span>
+              </span>
+              <button type="button" class="btn buy">{% translate "Buy" %}</button>
+            </div>
+        {% endif %}
         </article>
       {% endfor %}
     </section>

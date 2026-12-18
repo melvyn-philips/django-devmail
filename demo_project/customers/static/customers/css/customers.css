@@ -36,7 +36,7 @@
 }
 
 #login-modal::backdrop {
-  background-color: rgb(0 0 0 / 0.5);
+  background-color: rgb(from var(--indigo-9) r g b / 0.5);
 }
 
 #login-modal-header {

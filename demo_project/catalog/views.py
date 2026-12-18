@@ -19,4 +19,5 @@ class HomePageListView(ListView):
             parent__isnull=True,
             is_active=True,
         )
+        context["dont_sell_below"] = 20
         return context
