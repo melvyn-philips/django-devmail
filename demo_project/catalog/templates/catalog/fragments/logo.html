@@ -1,0 +1,9 @@
+{% load i18n %}{% comment %}
+Acme brand logo shared by the web header and HTML emails. Pass ``email=True``
+for inline styles: mail clients ignore external CSS and CSS variables. The
+inline values mirror the ``.acme-brand-*`` rules in ``catalog.css``.
+{% endcomment %}<span class="acme-brand-wordmark" aria-label="{% translate 'Acme Music Store' %}"{% if email %} style="display:inline-flex;align-items:center;gap:0;letter-spacing:0.025em;border-bottom:1px solid;"{% endif %}>
+  <span class="acme-brand-mark" aria-hidden="true"{% if email %} style="display:inline-grid;place-items:flex-end;width:1.5em;height:1.5em;border-radius:50%;background-color:#228be6;color:#f8f9fa;font-size:1em;letter-spacing:0;"{% endif %}>A</span>
+  <span class="acme-brand-word" aria-hidden="true"{% if email %} style="padding-block-start:1.75ex;border-bottom:1px solid;"{% endif %}>cme</span>
+</span>
+<span class="acme-brand-tagline"{% if email %} style="display:block;margin-top:0.35em;font-size:0.72em;font-weight:500;letter-spacing:-0.05em;"{% endif %}>{% translate "Music for Life" %}</span>

@@ -47,7 +47,14 @@
           {% if product.stock < dont_sell_below %}
             <div class="product-card-actions">
               <span class="product-card-price" title="{% translate "Out of Stock" %}">&euro;&nbsp;{{ product.price }}</span>
-              <button type="button" class="btn notify" title="{% translate "Out of Stock" %}">{% translate "Notify me" %}</button>
+              {% if product.id in subscribed_product_ids %}
+                <small class="notify-subscribed" role="status">&#10003; {% translate "You will be notified" %}</small>
+              {% elif user.is_authenticated %}
+                <form method="post" action="{% url 'catalog:notify' product.slug %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn notify" title="{% translate "Out of Stock" %}">{% translate "Notify me" %}</button>
+                </form>
+              {% endif %}
             </div>
           {%else %}
             <div class="product-card-actions">

@@ -1,3 +1,38 @@
+.messages {
+  position: fixed;
+  inset-block-start: var(--size-4);
+  inset-inline-end: var(--size-4);
+  z-index: var(--layer-important);
+  display: grid;
+  gap: var(--size-2);
+  max-inline-size: var(--size-14);
+}
+
+.message {
+  margin: 0;
+  padding: var(--size-3) var(--size-4);
+  border-inline-start: var(--border-size-3) solid var(--blue-6);
+  border-radius: var(--radius-2);
+  background-color: var(--gray-0);
+  color: var(--gray-9);
+  box-shadow: var(--shadow-4);
+  cursor: pointer;
+}
+
+.message.success {
+  border-inline-start-color: var(--green-6);
+}
+
+.message.error {
+  border-inline-start-color: var(--red-6);
+}
+
+.notify-subscribed {
+  color: var(--green-8);
+  font-size: var(--font-size-0);
+  font-weight: var(--font-weight-6);
+}
+
 .acme-page {
   min-height: 100vh;
   display: flex;

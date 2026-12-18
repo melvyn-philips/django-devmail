@@ -1,0 +1,33 @@
+{% load i18n %}<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:0;background-color:#f1f3f5;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#212529;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1f3f5;">
+      <tr>
+        <td align="center" style="padding:24px 12px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:6px;overflow:hidden;">
+            <tr>
+              <td style="background-color:#21307a;border-bottom:2px solid #3b5bdb;padding:20px 24px;color:#f8f9fa;">
+                <div style="display:inline-flex;flex-direction:column;align-items:flex-start;font-weight:700;font-size:1.25rem;line-height:1;">
+                  {% include "catalog/fragments/logo.html" with email=True %}
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px;font-size:16px;line-height:1.5;">
+                <h1 style="margin:0 0 16px;font-size:22px;">{% translate "You're on the list" %}</h1>
+                <p style="margin:0 0 16px;">{% blocktranslate with name=user.get_short_name|default:user.get_username %}Hi {{ name }},{% endblocktranslate %}</p>
+                <p style="margin:0 0 16px;">{% blocktranslate with product=product.name %}You subscribed to stock updates for <strong>{{ product }}</strong>. We'll email you as soon as it's back in stock.{% endblocktranslate %}</p>
+                <p style="margin:0;color:#495057;">{% blocktranslate with price=product.price %}Current price: &euro;&nbsp;{{ price }}{% endblocktranslate %}</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 24px;background-color:#f8f9fa;font-size:13px;color:#868e96;">
+                {% translate "Acme Music Store &mdash; Instruments, sound &amp; inspiration" %}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

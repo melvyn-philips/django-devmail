@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -87,3 +88,38 @@ class Product(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+class StockSubscription(models.Model):
+    """A customer's request to be told when a :class:`Product` is back in stock.
+
+    Records that the confirmation email was sent so the storefront can show the
+    subscribed state instead of offering the subscription again.
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="stock_subscriptions",
+        verbose_name=_("user"),
+    )
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="stock_subscriptions",
+        verbose_name=_("product"),
+    )
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("stock subscription")
+        verbose_name_plural = _("stock subscriptions")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "product"],
+                name="catalog_stocksubscription_unique_user_product",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} -> {self.product}"

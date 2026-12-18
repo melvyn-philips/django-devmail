@@ -16,11 +16,7 @@
     <header class="acme-header">
       <div class="acme-container" id="acme-header-inner">
         <a class="acme-brand" href="{% url 'catalog:home' %}">
-          <span class="acme-brand-wordmark" aria-label="{% translate 'Acme Music Store' %}">
-            <span class="acme-brand-mark" aria-hidden="true">A</span>
-            <span class="acme-brand-word" aria-hidden="true">cme</span>
-          </span>
-          <span class="acme-brand-tagline">{% translate "Music for Life" %}</span>
+          {% include "catalog/fragments/logo.html" %}
         </a>
         <nav class="acme-nav" aria-label="{% translate 'Primary' %}">
           <a href="{% url 'devmail:overview' %}" class="acme-nav-link">{% translate "Devmail" %}</a>
@@ -38,6 +34,22 @@
         </nav>
       </div>
     </header>
+
+    {% if messages %}
+      <div class="messages" aria-live="polite">
+        {% for message in messages %}
+          <p
+            class="message {{ message.tags }}"
+            role="status"
+            x-data="{ open: true }"
+            x-init="setTimeout(() => open = false, 4000)"
+            x-show="open"
+            x-transition.opacity.duration.300ms
+            @click="open = false"
+          >{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
 
     <main class="acme-main">
       <div class="acme-container">

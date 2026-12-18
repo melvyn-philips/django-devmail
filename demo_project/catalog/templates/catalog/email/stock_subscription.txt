@@ -1,0 +1,9 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.get_short_name|default:user.get_username %}Hi {{ name }},{% endblocktranslate %}
+
+{% blocktranslate with product=product.name %}You subscribed to stock updates for {{ product }}. We'll email you as soon as it's back in stock.{% endblocktranslate %}
+
+{% blocktranslate with price=product.price %}Current price: EUR {{ price }}{% endblocktranslate %}
+
+--
+Acme Music Store - {% translate "Music for Life" %}
+{% endautoescape %}
